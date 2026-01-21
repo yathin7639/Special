@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hey 👀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#ffe4ec,#fff7ed);
+  color:#4a044e;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* ✨ soft floating dots */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle,#f472b6 2px,transparent 2px);
+  background-size:50px 50px;
+  opacity:.25;
+  animation:float 90s linear infinite;
+}
+@keyframes float{
+  to{background-position:2000px 2000px}
+}
+
+/* 💎 glass card */
+.card{
+  background:rgba(255,255,255,.7);
+  backdrop-filter:blur(16px);
+  border:1px solid #fbcfe8;
+  border-radius:22px;
+  padding:34px;
+  width:90%;
+  max-width:360px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(244,114,182,.25);
+  animation:fadeUp 1.2s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+button{
+  margin-top:22px;
+  padding:12px 26px;
+  font-size:16px;
+  border:none;
+  border-radius:16px;
+  background:#f472b6;
+  color:white;
+  cursor:pointer;
+  box-shadow:0 0 25px rgba(244,114,182,.6);
+  transition:.3s;
+}
+button:hover{transform:scale(1.05)}
+
+audio{
+  width:100%;
+  margin-top:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="card" id="s1">
+  <h3>Hey 👀</h3>
+  <p>Oka chinna surprise undhi…</p>
+  <button onclick="next()">Click to open</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="card" id="s2" style="display:none">
+  <h3>Listen 🎧</h3>
+  <p>Ee message oka sari vinnu?</p>
+
+  <!-- 🔊 chelli voice file -->
+  <audio controls>
+    <source src="invite-audio.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+function next(){
+  document.getElementById("s1").style.display="none";
+  document.getElementById("s2").style.display="block";
+}
+</script>
+
+</body>
+</html>
